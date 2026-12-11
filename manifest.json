@@ -1,0 +1,14 @@
+{
+    "name": "YT shorts blocker",
+    "version": "0.0.1",
+    "description": "Blocks yt shorts from appearing",
+    "permissions": ["tabs"],
+    "host_permissions": ["https://*.youtube.com/*"],
+    "content_scripts":[
+        {
+            "matches": ["https://*.youtube.com/*"],
+            "js": ["contentScript.js"]
+        }
+    ]
+
+}
