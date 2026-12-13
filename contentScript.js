@@ -1,5 +1,15 @@
-const shortShelfs = document.getElementsByClassName("style-scope ytd-rich-shelf-renderer")
+const shortsShelfSelector = [
+  "ytd-rich-shelf-renderer[is-shorts]",
+  "grid-shelf-view-model:has(ytm-shorts-lockup-view-model)",
+].join(", ");
 
-for(shelf of shortShelfs){
-    document.removeChild(shelf)
-}š
+function removeShortsShelves() {
+  for (const shelf of document.querySelectorAll(shortsShelfSelector)) {
+    shelf.remove();
+  }
+}
+
+removeShortsShelves();
+
+const observer = new MutationObserver(removeShortsShelves);
+observer.observe(document.body, { childList: true, subtree: true });
